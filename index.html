@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyHomes NG — Plans &amp; Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo-900:#2c2660;
+    --indigo-700:#3b3590;
+    --indigo-600:#4f46e5;
+    --violet-500:#6366f1;
+    --violet-tint:#ede9fe;
+
+    /* the "turns blue on hover" colors */
+    --blue-a:#2563eb;
+    --blue-b:#4f8bff;
+
+    --card-bg:#f5f5f7;
+    --card-border:#ececf0;
+    --page:#ffffff;
+
+    --ink:#1f2433;
+    --ink-soft:#6b7280;
+    --ink-faint:#9aa1ad;
+
+    --shadow-sm:0 1px 2px rgba(17,18,38,.04);
+    --shadow-md:0 18px 40px -18px rgba(37,99,235,.45);
+    --shadow-lg:0 24px 60px -20px rgba(44,38,96,.35);
+
+    --r-card:18px;
+    --r-pill:999px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--page);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:64px 0 48px;
+    background:
+      radial-gradient(700px 300px at 88% 0%, rgba(99,102,241,.16), transparent 60%),
+      linear-gradient(180deg,#fafaff 0%,#ffffff 100%);
+    border-bottom:1px solid var(--card-border);
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+  .hero h1{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:clamp(34px,5vw,52px);
+    letter-spacing:-.02em;
+    color:var(--indigo-900);
+    line-height:1.05;
+  }
+  .hero p{margin-top:16px;max-width:440px;color:var(--ink-soft);font-size:16px}
+  .hero-art{
+    height:230px;border-radius:22px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#e9e9f8,#cfd2ff 60%,#b8c6ff);
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+
+  /* ---------- PROFILE PICKER ---------- */
+  .section-eyebrow{
+    text-align:center;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    color:var(--indigo-900);
+    font-size:clamp(22px,3vw,28px);
+    margin:56px 0 28px;
+  }
+  .profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .profile{
+    text-align:left;
+    background:#fff;
+    border:1.5px solid var(--card-border);
+    border-radius:var(--r-card);
+    padding:14px;
+    cursor:pointer;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+    font-family:inherit;
+    color:inherit;
+  }
+  .profile .thumb{
+    height:118px;border-radius:12px;overflow:hidden;position:relative;
+    display:flex;align-items:flex-end;justify-content:flex-start;
+  }
+  .profile .thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s var(--ease)}
+  .profile .pname{display:block;margin:12px 2px 4px;font-family:'Poppins',sans-serif;font-weight:600;font-size:17px}
+  .profile .pdesc{margin:0 2px;color:var(--ink-faint);font-size:13px;line-height:1.5}
+
+  /* profile hover animation */
+.profile:hover{
+  border-color:var(--violet-500);
+  box-shadow:var(--shadow-lg);
+}
+  .profile:hover .thumb svg{transform:scale(1.08)}
+  .profile.active{
+    border-color:var(--indigo-700);
+    box-shadow:0 0 0 3px rgba(79,70,229,.14), var(--shadow-md);
+  }
+  .profile.active .pname{color:var(--indigo-700)}
+
+  /* ---------- PRICING PANEL ---------- */
+  .panel{margin:56px 0 80px;animation:fade .45s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .panel h2{
+    text-align:center;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:clamp(30px,4.5vw,42px);
+    color:var(--indigo-700);
+    letter-spacing:-.01em;
+  }
+
+  /* tab switcher */
+  .tabs{
+    position:relative;
+    display:flex;
+    margin:22px auto 0;
+    max-width:560px;
+    background:#f0f0f4;
+    border-radius:var(--r-pill);
+    padding:6px;
+  }
+  .tab{
+    flex:1;position:relative;z-index:2;
+    border:1.5px solid transparent;background:transparent;cursor:pointer;
+    padding:12px 8px;border-radius:var(--r-pill);
+    font-family:inherit;font-weight:600;font-size:15px;color:var(--ink-soft);
+    transition:color .3s var(--ease), transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  /* same hover as the profile / feature cards: lift, violet border appears, bigger shadow */
+  .tab:hover{
+    color:var(--indigo-700);
+    /* transform:translateY(-6px); */
+    border-color:var(--violet-500);
+    box-shadow:var(--shadow-lg);
+  }
+  .tab.active{color:var(--indigo-900)}
+  .tab-glider{
+    position:absolute;z-index:1;top:6px;bottom:6px;left:6px;
+    width:calc((100% - 12px)/3);
+    background:#fff;border-radius:var(--r-pill);
+    box-shadow:var(--shadow-sm);
+    transition:transform .4s var(--ease);
+  }
+
+  /* price badge + cta */
+  .price-row{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:24px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--violet-tint);color:var(--indigo-700);
+    padding:7px 14px;border-radius:var(--r-pill);
+    font-weight:600;font-size:14px;
+    transition:transform .3s var(--ease);
+  }
+  .badge svg{width:16px;height:16px}
+  .badge .amt{color:var(--indigo-900)}
+  .cta{
+    border:0;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;
+    color:#fff;font-size:16px;
+    background:var(--indigo-900);
+    padding:15px 56px;border-radius:var(--r-pill);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease);
+    box-shadow:0 12px 26px -12px rgba(44,38,96,.7);
+  }
+  .cta:hover{transform:translateY(-2px);background:var(--indigo-700);box-shadow:0 18px 34px -12px rgba(59,53,144,.75)}
+  .cta:active{transform:translateY(0)}
+
+  /* ---------- FEATURE GRID ---------- */
+  .features{
+    margin-top:34px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .feat{
+    background:var(--page-bg);
+    border:1.5px solid var(--card-border);
+    border-radius:var(--r-card);
+    padding:24px 22px 26px;
+    min-height:200px;
+    position:relative;overflow:hidden;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+    animation:cardIn .5s var(--ease) backwards;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .feat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .feat h3{
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:16.5px;
+    color:var(--ink);line-height:1.3;transition:color .35s var(--ease);
+  }
+  .feat .ic{
+    flex:none;width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;
+    background:#e7e7ef;color:var(--indigo-700);
+    transition:background .35s var(--ease), color .35s var(--ease), transform .45s var(--ease);
+  }
+  .feat .ic svg{width:20px;height:20px}
+  .feat p{margin-top:14px;color:var(--ink-soft);font-size:13.5px;transition:color .35s var(--ease)}
+  .feat p + p{margin-top:10px}
+
+  /* same hover as the profile cards: lift, violet border appears, bigger shadow */
+  .feat:hover{
+    transform:translateY(-6px);
+    border-color:var(--violet-500);
+    box-shadow:var(--shadow-lg);
+  }
+
+  footer{padding:28px 0 48px;text-align:center;color:var(--ink-faint);font-size:13px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-art{order:-1;height:180px}
+    .profiles{grid-template-columns:1fr}
+    .features{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:600px){
+    .features{grid-template-columns:1fr}
+    .tab{font-size:13px;padding:11px 4px}
+    .cta{padding:14px 40px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Plans &amp; Pricing</h1>
+        <p>Scalable plans for landlords, agents, and facility managers. Streamline operations, increase visibility, and grow your property portfolio.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#c9d2ff" stop-opacity=".3"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#g1)">
+            <rect x="210" y="40" width="150" height="170" rx="8"/>
+            <rect x="120" y="90" width="110" height="120" rx="8" fill="#ffffff" fill-opacity=".75"/>
+          </g>
+          <g fill="#4f46e5" fill-opacity=".18">
+            <rect x="225" y="58" width="28" height="20" rx="3"/><rect x="263" y="58" width="28" height="20" rx="3"/><rect x="301" y="58" width="28" height="20" rx="3"/>
+            <rect x="225" y="92" width="28" height="20" rx="3"/><rect x="263" y="92" width="28" height="20" rx="3"/><rect x="301" y="92" width="28" height="20" rx="3"/>
+            <rect x="225" y="126" width="28" height="20" rx="3"/><rect x="263" y="126" width="28" height="20" rx="3"/><rect x="301" y="126" width="28" height="20" rx="3"/>
+          </g>
+          <g fill="#6366f1" fill-opacity=".22">
+            <rect x="138" y="110" width="22" height="18" rx="3"/><rect x="170" y="110" width="22" height="18" rx="3"/>
+            <rect x="138" y="140" width="22" height="18" rx="3"/><rect x="170" y="140" width="22" height="18" rx="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2 class="section-eyebrow">Choose your profile</h2>
+    <div class="profiles" id="profiles"></div>
+
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </main>
+
+  <footer>MyHomes NG — manage and grow your property portfolio.</footer>
+
+<script>
+/* ---------- ICON SET ---------- */
+const I = {
+  building:'<path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M19 21v-9a2 2 0 0 0-2-2h-2M8 7h2M8 11h2M8 15h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  boost:'<path d="M3 17l6-6 4 4 8-8M21 7v5M21 7h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  userCheck:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M16 11l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  userCog:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 12-5M19 14v.01M19 20v.01M16.5 15.5l.01.01M21.5 18.5l.01.01M16.5 18.5l.01-.01M21.5 15.5l.01-.01M19 17.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  wallet:'<path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v0H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M17 13h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  chart:'<path d="M3 3v18h18M7 15l3-4 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4A8.4 8.4 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  layers:'<path d="M12 3 2 8l10 5 10-5-10-5ZM2 13l10 5 10-5M2 18l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  userPlus:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M19 8v6M22 11h-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  usersTwo:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM18 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM22 21v-1.5a3 3 0 0 0-2-2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  clipboard:'<path d="M9 4h6a1 1 0 0 1 1 1v0a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v0a1 1 0 0 1 1-1ZM8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8.5 13l1.8 1.8 3.7-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  calendar:'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6ZM4 9h16M8 3v3M16 3v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  percent:'<path d="M19 5 5 19M8.5 6.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM19.5 17.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  check:'<path d="M5 12.5 10 17l9-10M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  estate:'<path d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-5a3 3 0 0 1 6 0v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  work:'<path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 4h6v3H9zM8 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  mail:'<path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6ZM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  revoke:'<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8 8l8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  alert:'<path d="M12 3 2 20h20L12 3ZM12 10v4M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  lock:'<path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  note:'<path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8 9h8M8 13h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  shieldUser:'<path d="M12 3 5 6v5c0 5 3.5 8 7 10 3.5-2 7-5 7-10V6l-7-3ZM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8.5 16a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(I[k]||I.layers)+'</svg>';}
+
+/* ---------- DATA ---------- */
+const DATA = {
+  landlord:{
+    name:'Landlord', tint:['#dfe3ff','#aebcff'],
+    desc:'Digitize your portfolio, assign agents and facility managers, and track every payment.',
+    tiers:{
+      Basic:{price:'Free',feats:[
+        ['List Properties','list','List an unlimited number of rental properties to showcase to potential customers. Perfect for landlords digitizing their portfolio without complexity.'],
+        ['Boost Property','boost','Boost a property for increased visibility in search results, so you find customers quicker and cut vacancy time.'],
+        ['Assign 1 Primary Agent','userCheck','Assign one primary agent to actively promote your listings and handle inquiries while you stay in control.'],
+        ['Assign 1 Facility Manager','userCog','Assign one facility manager to oversee maintenance and customer issues using our interactive digital tools.'],
+        ['Visitor Check-In & Check-Out','clipboard','Keep a digital record of visitors to your property to improve coordination, security, and accountability.'],
+        ['Built-In Virtual Wallet','wallet','Receive lease and other payments securely. Automated payouts with every transaction tracked and easy to reconcile.'],
+        ['Smart Analytics Dashboard','chart','See daily and weekly insights on listings, bookings, and payments to make smarter decisions.'],
+        ['Manage Team Members','users','Add and manage agents and facility managers to oversee your portfolio without compromising on security.'],
+        ['Dynamic Chat Messaging','chat','Communicate with agents, customers, facility managers, or support in one organized thread.']
+      ]},
+      Plus:{price:'Starting at ₦10,000 / month',feats:[
+        ['Everything in Basic','layers','All Basic features — listing properties, assigning agents and facility managers, plus daily and weekly analytics.'],
+        ['Add 2 Facility Managers','userPlus','Delegate to more facility managers. Add 2 extra for more effective handling of maintenance across your portfolio.'],
+        ['Assign up to 2 Sub-Landlords','usersTwo','Add up to 2 sub-landlords to oversee bookings and daily operations while you keep full control of payments and fees.'],
+        ['Visitor Data for Check-Out','clipboard','Store complete visitor records — check-ins, check-outs, timestamps — for a clear activity history.'],
+        ['Monthly & Annual Analytics','calendar','Access monthly and annual reports on booking trends, maintenance costs, and overall portfolio performance.']
+      ]},
+      Enterprise:{price:'Starting at ₦16,000 / month',feats:[
+        ['Everything in Plus','layers','All Plus features — more admin roles for facility managers and sub-landlords, visitor data storage, and analytics.'],
+        ['Unlimited Facility Managers','userCog','Onboard unlimited facility managers to power a growing portfolio with prompt maintenance and resident support across all locations.'],
+        ['Add up to 5 Sub-Landlords','usersTwo','Add up to 5 sub-landlords and delegate operations while keeping full oversight and financial control.']
+      ]}
+    }
+  },
+  agent:{
+    name:'Agent', tint:['#d9f0ff','#a9d0ff'],
+    desc:'Promote listings, earn referral commissions, and grow your network of secondary agents.',
+    tiers:{
+      Basic:{price:'Free',feats:[
+        ['Boost Property','boost','Increase the visibility of listed properties in search results to attract more interest and improve occupancy.'],
+        ['Earn Referral Commission','percent','Earn commission for every landlord or property you refer to the platform — an income stream beyond transactions.'],
+        ['Assigned by a Landlord','userCheck','Get assigned directly to verified properties by landlords, giving you real listings to promote and manage.'],
+        ['Add 2 Secondary Agents','users','Partner with up to two secondary agents, splitting commissions while keeping control of your assigned portfolio.'],
+        ['Track Bookings in Real-Time','check','Monitor bookings and customer activity instantly so you respond promptly and reserve more bookings.'],
+        ['Virtual Wallet','wallet','Receive referral payouts and commissions securely, with every transaction tracked and easy to reconcile.'],
+        ['Daily & Weekly Analytics','chart','See daily and weekly insights into performance and booking activity to refine your strategy.'],
+        ['Dynamic Chat','chat','Communicate with landlords, customers, or support in one organized, effective thread.']
+      ]},
+      Plus:{price:'Starting at ₦10,000 / month',feats:[
+        ['Everything in Basic','layers','All Basic features — property boosting, referral commission, booking tracking, and daily & weekly analytics.'],
+        ['Add up to 5 Secondary Agents','userPlus','Build a stronger promotional network with up to five secondary agents while keeping centralized control.'],
+        ['Monthly & Annual Analytics','calendar','Access detailed monthly and annual reports on booking trends, earnings growth, and portfolio performance.']
+      ]},
+      Enterprise:{price:'Starting at ₦16,000 / month',feats:[
+        ['Everything in Plus','layers','All Plus features — up to 5 secondary agents and the monthly & annual analytics dashboard.'],
+        ['Unlimited Secondary Agents','users','Add unlimited secondary agents to keep your network growing and operate efficiently across many properties.']
+      ]}
+    }
+  },
+  facility:{
+    name:'Facility Manager', tint:['#e4e0ff','#b9b0ff'],
+    desc:'Run estates and communities — work orders, visitor management, security, and resident billing.',
+    tiers:{
+      Basic:{price:'Free',feats:[
+        ['Manage Estates & Communities','estate','Create and manage estates from a single dashboard, with estate-specific rules and simplified community management.'],
+        ['Work Requests & Orders','work','Log maintenance requests and convert them into work orders with clear priorities, timelines, and status tracking.'],
+        ['Send Bulk Email','mail','Send announcements, notices, and updates to large resident groups in one action.'],
+        ['Register & Invite Residents','userCheck','Register and invite residents to the community, capturing details for records, access control, and communication.'],
+        ['Visitor Check-In','clipboard','Manage visitor arrivals with a digital check-in, capturing details, purpose, and entry time for better security.'],
+        ['Revoke Visitor Request','revoke','Cancel or revoke visitor access when required, keeping control over entry points to a property or estate.'],
+        ['Alert Security','alert','Send instant panic alerts to security personnel from within the platform to speed up response times.'],
+        ['Virtual Wallet','wallet','Handle service charges and dues securely with the built-in wallet — automated payouts, all transactions tracked.'],
+        ['Daily & Weekly Analytics','chart','See daily and weekly insights into operations, requests, and resident activity to prioritize resources.'],
+        ['Add & Manage Team','users','Add team members and assign roles to build a structured operations team with clear accountability.'],
+        ['Dynamic Chat','chat','Communicate with residents and support in one central thread, attached to relevant requests or properties.'],
+        ['Security App for Validation','lock','Give security teams web and mobile access to validate visitors and approvals in real time.']
+      ]},
+      Plus:{price:'Starting at ₦10,000 / month',feats:[
+        ['Everything in Basic','layers','All Basic features — estate management on a single dashboard, visitor management, and daily & weekly analytics.'],
+        ['Assign 1 Facility Manager','userCog','Designate an additional facility manager to share duties for better coverage across locations.'],
+        ['Check-In & Check-Out','clipboard','Enable complete tracking with both check-in and check-out, recording entry and exit times for accurate records.'],
+        ['Monthly & Annual Analytics','calendar','Access detailed monthly and annual reports on maintenance trends and portfolio performance.']
+      ]},
+      Enterprise:{price:'Starting at ₦16,000 / month',feats:[
+        ['Everything in Plus','layers','All Plus features — visitor management through to daily & weekly analytics.'],
+        ['Common Area Request','note','Let residents request bookings for shared spaces like courts and gyms; manage approvals, schedules, and usage.'],
+        ['Send Bulk SMS','bolt','Send time-sensitive alerts and reminders directly to residents via bulk SMS.'],
+        ['Utilities Vending','work','Manage and vend utilities directly through the platform, with billing, tracking, and reconciliation built in.']
+      ]}
+    }
+  }
+};
+
+/* ---------- RENDER ---------- */
+const order = ['landlord','agent','facility'];
+const profilesEl = document.getElementById('profiles');
+const panelEl = document.getElementById('panel');
+let activeProfile = 'landlord';
+let activeTier = 'Basic';
+
+function profileThumb(tint){
+  return '<div class="thumb"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice">'
+    +'<rect width="300" height="120" fill="'+tint[0]+'"/>'
+    +'<circle cx="60" cy="120" r="70" fill="'+tint[1]+'" opacity=".6"/>'
+    +'<circle cx="230" cy="20" r="60" fill="#ffffff" opacity=".45"/>'
+    +'<rect x="120" y="40" width="120" height="80" rx="6" fill="#ffffff" opacity=".55"/>'
+    +'</svg></div>';
+}
+
+function renderProfiles(){
+  profilesEl.innerHTML = order.map(k=>{
+    const p = DATA[k];
+    return '<button class="profile'+(k===activeProfile?' active':'')+'" data-p="'+k+'">'
+      + profileThumb(p.tint)
+      + '<span class="pname">'+p.name+'</span>'
+      + '<p class="pdesc">'+p.desc+'</p>'
+      + '</button>';
+  }).join('');
+  profilesEl.querySelectorAll('.profile').forEach(b=>{
+    b.addEventListener('click',()=>{activeProfile=b.dataset.p;activeTier='Basic';render();});
+  });
+}
+
+function renderPanel(){
+  const p = DATA[activeProfile];
+  const tierKeys = Object.keys(p.tiers);
+  const tier = p.tiers[activeTier];
+  const gliderIndex = tierKeys.indexOf(activeTier);
+  const isFree = tier.price.toLowerCase()==='free';
+
+  panelEl.innerHTML =
+    '<h2>'+p.name+'</h2>'
+    + '<div class="tabs">'
+      + '<span class="tab-glider" style="transform:translateX('+(gliderIndex*100)+'%)"></span>'
+      + tierKeys.map(t=>'<button class="tab'+(t===activeTier?' active':'')+'" data-t="'+t+'">'+t+'</button>').join('')
+    + '</div>'
+    + '<div class="price-row">'
+      + '<span class="badge">'+sealSvg()
+        + (isFree ? '<span class="amt">Free</span>'
+                  : '<span>'+tier.price.replace(/₦[\d,]+/,m=>'<b class="amt">'+m+'</b>')+'</span>')
+      + '</span>'
+      + '<button class="cta">Join Plan</button>'
+    + '</div>'
+    + '<div class="features">'
+      + tier.feats.map((f,i)=>(
+          '<article class="feat" style="animation-delay:'+(i*45)+'ms">'
+          + '<div class="feat-head"><h3>'+f[0]+'</h3><span class="ic">'+icon(f[1])+'</span></div>'
+          + '<p>'+f[2]+'</p>'
+          + '</article>'
+        )).join('')
+    + '</div>';
+
+  panelEl.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click',()=>{activeTier=t.dataset.t;render();});
+  });
+}
+
+function sealSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 1.4 2.6-.3 1 2.4 2.4 1-.3 2.6L23 12l-1.4 2.2.3 2.6-2.4 1-1 2.4-2.6-.3L12 22l-2.2-1.4-2.6.3-1-2.4-2.4-1 .3-2.6L1 12l1.4-2.2-.3-2.6 2.4-1 1-2.4 2.6.3L12 2Z" fill="#6366f1"/><path d="M8.5 12.2l2.3 2.3 4.7-4.9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+function render(){renderProfiles();renderPanel();}
+render();
+</script>
+</body>
+</html>
